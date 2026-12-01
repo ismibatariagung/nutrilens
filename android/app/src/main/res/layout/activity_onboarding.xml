@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- activity_onboarding.xml - layout TUNGGAL dipakai untuk ketiga halaman
+     onboarding; kontennya (ikon/ilustrasi, judul, deskripsi) diganti dari
+     Kotlin (lihat OnboardingActivity.renderPage()) - BUKAN 3 layout
+     terpisah, supaya transisi antar halaman tidak perlu inflate ulang.
+
+     Struktur pakai LinearLayout vertikal + layout_weight (BUKAN margin
+     angka tetap seperti versi sebelumnya) - area ilustrasi mengambil SISA
+     ruang yang ada, panel hijau tingginya mengikuti isinya sendiri
+     (wrap_content). Ini supaya proporsinya konsisten di berbagai ukuran
+     layar HP, bukan cuma pas di satu ukuran tertentu. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/white">
+
+    <!-- Area ilustrasi - mengambil SISA ruang (weight=1) di atas panel
+         hijau. Ilustrasi & bayangannya di-tumpuk lewat FrameLayout supaya
+         bayangan SELALU menempel tepat di bawah ilustrasi, bukan
+         terpisah jauh seperti sebelumnya. -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center">
+        <!-- GANTI GAMBAR: ivIllustration.setImageResource(...) di
+             OnboardingActivity.kt (daftar Page.iconRes). wrap_content +
+             adjustViewBounds - SENGAJA bukan ukuran kotak tetap - supaya
+             ilustrasi asli (rasio lebar x tinggi apa pun) tampil utuh
+             tanpa gepeng/terpotong, dibatasi maxWidth/maxHeight supaya
+             tidak kebesaran di layar kecil. -->
+        <ImageView
+            android:id="@+id/ivIllustration"
+            android:layout_width="342dp"
+            android:layout_height="320dp"
+            android:layout_gravity="center"
+            android:adjustViewBounds="true"
+            android:contentDescription="@null"
+            android:maxWidth="260dp"
+            android:maxHeight="220dp"
+            android:scaleType="fitCenter" />
+
+    </FrameLayout>
+
+    <!-- Panel hijau - sudut atas membulat, TINGGINYA MENGIKUTI ISI
+         (wrap_content), bukan angka dp tetap - supaya proporsi ke area
+         ilustrasi di atasnya konsisten di berbagai tinggi layar. -->
+    <LinearLayout
+        android:id="@+id/bottomPanel"
+        android:layout_width="match_parent"
+        android:layout_height="360dp"
+        android:background="@drawable/bg_onboarding_panel"
+        android:orientation="vertical"
+        android:paddingStart="28dp"
+        android:paddingTop="32dp"
+        android:paddingEnd="28dp"
+        android:paddingBottom="28dp">
+
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textColor="@color/white"
+            android:layout_marginBottom="20dp"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            tools:text="Scan Kemasan &amp; Makanan" />
+
+        <TextView
+            android:id="@+id/tvDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:alpha="0.9"
+            android:gravity="center"
+            android:lineSpacingExtra="4dp"
+            android:textColor="@color/white"
+            android:textSize="15sp"
+            tools:text="Foto label kemasan atau makanan di piring, NutriLens langsung menghitung kandungan Gula, Garam, dan Lemaknya." />
+
+        <!-- Dots indikator halaman - 3 View TERPISAH, ukuran TETAP 8dp
+             SEMUA (aktif maupun tidak) - yang beda CUMA warna lewat
+             setBackgroundResource() di OnboardingActivity.renderDots(),
+             BUKAN lebar/bentuknya - supaya tidak pernah "menyatu" jadi
+             satu batang. -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginTop="20dp"
+            android:orientation="horizontal">
+
+            <View
+                android:id="@+id/dot1"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/dot_onboarding_active" />
+
+            <View
+                android:id="@+id/dot2"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/dot_onboarding_inactive" />
+
+            <View
+                android:id="@+id/dot3"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:background="@drawable/dot_onboarding_inactive" />
+
+        </LinearLayout>
+
+        <!-- Skip & Next berdampingan, keduanya pill putih. -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="50dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSkip"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="12dp"
+                android:layout_weight="1"
+                android:text="Skip"
+                android:textAllCaps="false"
+                android:textColor="@color/hijau_tua"
+                android:textSize="15sp"
+                app:backgroundTint="@color/white"
+                app:cornerRadius="24dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnNext"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="Next"
+                android:textAllCaps="false"
+                android:textColor="@color/hijau_tua"
+                android:textSize="15sp"
+                app:backgroundTint="@color/white"
+                app:cornerRadius="24dp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

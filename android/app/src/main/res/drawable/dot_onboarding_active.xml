@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- dot_onboarding_active.xml - titik indikator halaman onboarding yang
+     SEDANG aktif - dibuat lebih lonjong (pill) supaya beda jelas dari yang
+     inactive tanpa perlu warna kontras berlebihan. Lihat
+     OnboardingActivity.renderDots(). -->
+<!-- dot_onboarding_active.xml - titik indikator halaman onboarding yang
+     SEDANG aktif - lingkaran PUTIH PENUH (kontras jelas di atas panel
+     hijau). Ukuran SAMA PERSIS dengan dot_onboarding_inactive.xml (8dp) -
+     yang beda CUMA warnanya, bukan ukuran/bentuknya - lihat
+     OnboardingActivity.renderDots(). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <solid android:color="@color/white" />
+    <size android:width="8dp" android:height="8dp" />
+</shape>

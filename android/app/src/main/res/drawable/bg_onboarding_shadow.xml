@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- bg_onboarding_shadow.xml - bayangan lonjong tipis di bawah ilustrasi
+     tiap halaman onboarding, meniru gambar referensi. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <solid android:color="#1A000000" />
+</shape>

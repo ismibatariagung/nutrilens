@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- data_extraction_rules.xml - dipakai Android 12+ (backup ke cloud &
+     transfer device-ke-device). "nutrilens_prefs" (lihat TokenManager.kt)
+     berisi JWT token sesi login - SENGAJA dikecualikan supaya tidak ikut
+     ter-backup/pindah ke HP lain. Kalau token itu ikut ter-restore ke HP
+     lain (mis. backup Google Drive yang diakses ulang), sesi login bisa
+     "ikut pindah" tanpa sepengetahuan user - lebih aman kalau user login
+     ulang secara eksplisit di device baru. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="nutrilens_prefs.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="nutrilens_prefs.xml" />
+    </device-transfer>
+</data-extraction-rules>

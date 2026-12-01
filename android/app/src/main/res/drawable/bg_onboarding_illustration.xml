@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- bg_onboarding_illustration.xml - lingkaran besar di belakang ikon
+     placeholder tiap halaman onboarding. Warnanya di-set PER HALAMAN lewat
+     app:backgroundTint di kode (lihat OnboardingActivity.Page.bgColorRes),
+     jadi satu file ini dipakai ulang untuk ketiga halaman. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <solid android:color="@color/white" />
+</shape>

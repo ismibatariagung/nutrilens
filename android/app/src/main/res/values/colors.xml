@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="hijau_tua">#376A3E</color>
+    <color name="hijau_muda">#5BB45F</color>
+
+    <color name="abu_input_bg">#F2F3F5</color>
+    <color name="abu_border">#E3E5E8</color>
+    <color name="abu_teks">#8A8F98</color>
+    <color name="teks_gelap">#1A1A1A</color>
+    <color name="merah_error">#D32F2F</color>
+
+    <color name="grade_a">#2E7D32</color>
+    <color name="grade_b">#8BC34A</color>
+    <color name="grade_c">#FF9800</color>
+    <color name="grade_d">#D32F2F</color>
+    <color name="abu_badge_inactive">#D9DBDF</color>
+
+    <color name="hijau_pill_bg">#DCF2DC</color>
+    <color name="hijau_pill_teks">#2E7D32</color>
+    <color name="merah_pill_bg">#FBD9D9</color>
+    <color name="merah_pill_teks">#C62828</color>
+    <color name="hijau_panel_bg">#EAF5EA</color>
+    <color name="merah_panel_bg">#FBE2E2</color>
+    <color name="kuning_pill_teks">#8A6D00</color>
+
+    <!-- Palet ceria untuk kartu riwayat (Food Diary) -->
+    <color name="biru_pill_bg">#DCEAFB</color>
+    <color name="biru_pill_teks">#1565C0</color>
+    <color name="kuning_pill_bg">#FFF1CC</color>
+    <color name="ungu_pill_bg">#EDE1FB</color>
+    <color name="ungu_pill_teks">#6A1B9A</color>
+    <color name="card_stroke_default">#E3E5E8</color>
+</resources>

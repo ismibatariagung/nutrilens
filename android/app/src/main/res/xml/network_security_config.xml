@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- network_security_config.xml - SEBELUMNYA berisi pengecualian cleartext
+     (HTTP, bukan HTTPS) untuk IP laptop developer (192.168.1.7, 10.12.14.76)
+     - itu sisa konfigurasi testing lokal saat development, DIHAPUS sebelum
+     rilis. ApiClient.kt sudah pakai HTTPS (https://nutrilens.pulunglabs.my.id/)
+     untuk server sungguhan, jadi tidak butuh pengecualian cleartext apa pun
+     lagi - default Android (base-config tanpa override) sudah cukup, HANYA
+     mengizinkan koneksi terenkripsi (HTTPS). -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+</network-security-config>

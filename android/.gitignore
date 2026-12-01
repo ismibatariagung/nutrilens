@@ -1,0 +1,24 @@
+# Gradle / Android Studio
+.gradle/
+.kotlin/
+.idea/
+*.iml
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Konfigurasi lokal (path SDK, URL backend pribadi)
+local.properties
+
+# Signing & artefak rilis
+*.jks
+*.keystore
+keystore.properties
+*.apk
+*.aab
+app/release/
+
+# Lain-lain
+.DS_Store
+*.log
