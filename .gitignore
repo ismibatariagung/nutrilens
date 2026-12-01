@@ -1,0 +1,28 @@
+# ---- Rahasia & konfigurasi lokal ----
+backend/config.local.php
+.env
+.env.*
+*.jks
+*.keystore
+keystore.properties
+
+# ---- Artefak besar (unggah lewat GitHub Releases) ----
+*.pt
+*.onnx
+*.apk
+*.aab
+*.zip
+
+# ---- Data yang tidak dipublikasikan ----
+dataset*/
+*.db
+*.sqlite
+*.xlsx
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.bak
+*.lock
