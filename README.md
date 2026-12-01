@@ -6,7 +6,7 @@
 
 Aplikasi Android berbasis *multi-task computer vision* untuk menganalisis kandungan **Gula, Garam, dan Lemak (GGL)** pada makanan kemasan maupun non-kemasan, terintegrasi dengan *medical device* untuk personalisasi batas konsumsi harian.
 
-🏆 **Juara 1 Hackathon — KMIPN VIII 2026** (Kompetisi Mahasiswa Informatika Politeknik Nasional)
+🏆 **Juara 1 Hackathon KMIPN VIII 2026** (Kompetisi Mahasiswa Informatika Politeknik Nasional)
 
 ![Kotlin](https://img.shields.io/badge/Kotlin-Android-7F52FF?logo=kotlin&logoColor=white)
 ![PHP](https://img.shields.io/badge/PHP-8-777BB4?logo=php&logoColor=white)
