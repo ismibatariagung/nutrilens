@@ -11,7 +11,7 @@ flowchart LR
         NOTIF[Pengingat Makan<br/>AlarmManager + WorkManager]
     end
 
-    DEV["Perangkat DIAPRO<br/>ESP32 + MAX30105"] -- JSON gula darah --> BT
+    DEV["Nutrilens Device<br/>ESP32 + MAX30105"] -- JSON gula darah --> BT
 
     subgraph SRV["Backend PHP (REST + JWT)"]
         API[api/*.php]
@@ -63,7 +63,7 @@ flowchart LR
 5. Jika model on-device ragu, aplikasi bisa memakai fallback Gemini di server.
 
 ### 3. Personalisasi lewat medical device
-1. Alat DIAPRO mengukur sinyal PPG (rasio cahaya merah/IR) selama 10 detik, memvalidasi bahwa yang diukur adalah jari asli, lalu mengestimasi gula darah: `GDS = 75,4 × R + 32,1`.
+1. Nutrilens Device mengukur sinyal PPG (rasio cahaya merah/IR) selama 10 detik, memvalidasi bahwa yang diukur adalah jari asli, lalu mengestimasi gula darah: `GDS = 75,4 × R + 32,1`.
 2. Hasil dikirim ke aplikasi lewat Bluetooth dalam format JSON lalu disimpan ke `sensor_readings`.
 3. `daily_limit.php` menghitung ulang batas GGL harian (lihat [nutri-level.md](nutri-level.md#batas-ggl-harian-personal)).
 

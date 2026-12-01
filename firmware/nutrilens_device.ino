@@ -35,8 +35,8 @@ bool ledState = HIGH;
 const int SAMPLING_TIME_SEC = 10;
 unsigned long startTime;
 
-// BITMAP LOGO DIAPRO (Ukuran: 128 x 42 Piksel)
-const unsigned char DIAPRO_LOGO[] PROGMEM = {
+// BITMAP LOGO NUTRILENS (Ukuran: 128 x 42 Piksel)
+const unsigned char NUTRILENS_LOGO[] PROGMEM = {
 0x01, 0xE0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
   0x07, 0xF8, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
   0x0F, 0xFC, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -80,11 +80,11 @@ const unsigned char DIAPRO_LOGO[] PROGMEM = {
   0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
   0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 };
-// Fungsi Menampilkan Logo Startup DIAPRO + Animasi Loading Bar
+// Fungsi Menampilkan Logo Startup Nutrilens Device + Animasi Loading Bar
 void tampilkanLogoStartup() {
   for (int progress = 0; progress <= 100; progress += 5) { 
     display.clearDisplay();
-    display.drawBitmap(0, 2, DIAPRO_LOGO, 128, 42, SSD1306_WHITE);
+    display.drawBitmap(0, 2, NUTRILENS_LOGO, 128, 42, SSD1306_WHITE);
     
     int barX = 14; int barY = 48; int barWidth = 80; int barHeight = 6;
     display.drawRect(barX, barY, barWidth, barHeight, SSD1306_WHITE);
@@ -344,7 +344,7 @@ void tampilkanHasil(float gds) {
   // =========================================================================
   // PERBAIKAN BLUETOOTH: PAKSA KIRIM TANPA PENGECEKAN KONDISI BUFFER
   // =========================================================================
-  // SerialBT.println("--- DATA BARU DIAPRO ---");
+  // SerialBT.println("--- DATA BARU NUTRILENS DEVICE ---");
   // SerialBT.print("Gula Darah: ");
   //SerialBT.println(gds, 1);
   // SerialBT.println(" mg/dL");

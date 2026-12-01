@@ -92,7 +92,7 @@ class Bluetooth : AppCompatActivity() {
         var targetDevice: BluetoothDevice? = null
 
         pairedDevices?.forEach { device ->
-            if (device.name == "DIAPRO_Device") {
+            if (device.name == "Nutrilens-Device") {
                 targetDevice = device
             }
         }
@@ -111,7 +111,7 @@ class Bluetooth : AppCompatActivity() {
                         tvStatus.text = "Status: Connected"
                         tvStatus.setTextColor(resources.getColor(android.R.color.holo_green_light))
                         btnConnect.text = "Disconnect"
-                        Toast.makeText(this, "Connected to DIAPRO Device!", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this, "Connected to Nutrilens Device!", Toast.LENGTH_SHORT).show()
 
                         mulaiMenerimaData()
                     }
@@ -125,7 +125,7 @@ class Bluetooth : AppCompatActivity() {
                 }
             }.start()
         } else {
-            Toast.makeText(this, "'DIAPRO_Device' is not paired on your phone!", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "'Nutrilens-Device' is not paired on your phone!", Toast.LENGTH_LONG).show()
         }
     }
 

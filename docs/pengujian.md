@@ -49,4 +49,4 @@ Data per responden tidak dipublikasikan karena berisi data pribadi.
 
 ## Catatan
 - Pengujian chatbot dan notifikasi pengingat (ditambahkan saat final) belum diukur secara kuantitatif.
-- Estimasi gula darah alat DIAPRO memakai regresi linear sederhana dari sinyal PPG dan **bukan alat medis tersertifikasi**. Hasilnya hanya dipakai untuk menyesuaikan batas konsumsi, bukan untuk diagnosis.
+- Estimasi gula darah Nutrilens Device memakai regresi linear sederhana dari sinyal PPG dan **bukan alat medis tersertifikasi**. Hasilnya hanya dipakai untuk menyesuaikan batas konsumsi, bukan untuk diagnosis.

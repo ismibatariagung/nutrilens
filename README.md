@@ -60,7 +60,7 @@ Screenshot lainnya ada di [`docs/screenshots/`](docs/screenshots).
 
 ```mermaid
 flowchart LR
-    DEV["Alat DIAPRO<br/>ESP32 + MAX30105"] -- Bluetooth --> APP
+    DEV["Nutrilens Device<br/>ESP32 + MAX30105"] -- Bluetooth --> APP
     subgraph APP["Android (Kotlin)"]
         OCR[ML Kit OCR]
         SEG[YOLO26n-seg TFLite]
@@ -137,4 +137,4 @@ File `.pt` hasil training tersedia di halaman **Releases**. Dataset tidak disert
 Dikembangkan oleh tim **PHOENIX-HACKELTY** — Politeknik Negeri Ujung Pandang.
 
 ## Disclaimer
-NutriLens adalah proyek kompetisi/riset. Estimasi gizi dan gula darah bersifat perkiraan, **bukan pengganti diagnosis atau saran tenaga medis**. Alat DIAPRO bukan perangkat medis tersertifikasi.
+NutriLens adalah proyek kompetisi/riset. Estimasi gizi dan gula darah bersifat perkiraan, **bukan pengganti diagnosis atau saran tenaga medis**. Nutrilens Device bukan perangkat medis tersertifikasi.
