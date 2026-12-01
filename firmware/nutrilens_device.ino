@@ -1,0 +1,374 @@
+#include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+#include "MAX30105.h"
+#include "BluetoothSerial.h" // Library Bluetooth bawaan ESP32
+#include <ArduinoJson.h>
+
+// Pastikan konfigurasi Bluetooth diaktifkan hanya jika internal Bluetooth didukung
+#if !defined(CONFIG_BT_ENABLED) || !defined(CONFIG_BLUEDROID_ENABLED)
+#error Bluetooth is not enabled! Please run `make menuconfig` to enable it
+#endif
+
+// Konfigurasi OLED
+#define SCREEN_WIDTH 128
+#define SCREEN_HEIGHT 64
+#define OLED_RESET    -1
+Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);
+
+// Konfigurasi MAX30102
+MAX30105 particleSensor;
+
+// Konfigurasi Bluetooth
+BluetoothSerial SerialBT;
+
+// Konfigurasi Pin Hardware
+#define BUZZER_PIN  23  // Pin D25 untuk Buzzer Aktif
+#define LED_PIN  19  // 
+
+bool measuring = false;
+
+unsigned long lastBlink = 0;
+bool ledState = HIGH;
+
+// Variabel Waktu & Sampling
+const int SAMPLING_TIME_SEC = 10;
+unsigned long startTime;
+
+// BITMAP LOGO DIAPRO (Ukuran: 128 x 42 Piksel)
+const unsigned char DIAPRO_LOGO[] PROGMEM = {
+0x01, 0xE0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+  0x07, 0xF8, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+  0x0F, 0xFC, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+  0x1F, 0xFE, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+  0x3E, 0x1F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+  0x78, 0x0F, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+  0x78, 0x07, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+  0x70, 0x03, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+  0xF0, 0x03, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+  0xE0, 0x03, 0xC0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+  0xE0, 0x01, 0xC0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+  0xE0, 0x41, 0xC0, 0x70, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+  0xF0, 0x63, 0x80, 0x70, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+  0x70, 0x73, 0x80, 0x70, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+  0x78, 0x7B, 0x80, 0x70, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+  0x78, 0x71, 0x80, 0x70, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+  0x3E, 0x00, 0x00, 0x70, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+  0x1F, 0x80, 0x80, 0x70, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+  0x0F, 0x81, 0xC0, 0x70, 0x30, 0x18, 0x00, 0x00, 0x00, 0x03, 0x04, 0x00, 0x00, 0x00, 0x00, 0x00,
+  0x07, 0x83, 0xE0, 0x70, 0x38, 0x18, 0x00, 0x03, 0x00, 0x03, 0x0C, 0x00, 0x00, 0x00, 0x00, 0x00,
+  0x01, 0x83, 0xF0, 0x70, 0x38, 0x18, 0x00, 0x03, 0x00, 0x00, 0x0C, 0x00, 0x00, 0x00, 0x00, 0x00,
+  0x00, 0x71, 0xF8, 0x70, 0x3C, 0x18, 0x00, 0x03, 0x00, 0x00, 0x0C, 0x00, 0x00, 0x00, 0x00, 0x00,
+  0x00, 0x70, 0xFC, 0x70, 0x3E, 0x18, 0x00, 0x03, 0x00, 0x00, 0x0C, 0x00, 0x00, 0x00, 0x00, 0x00,
+  0x00, 0x70, 0x7F, 0x70, 0x36, 0x18, 0x60, 0x8F, 0xE3, 0x73, 0x0C, 0x00, 0x7C, 0x1B, 0xE0, 0xFC,
+  0x00, 0x70, 0x1F, 0xF0, 0x33, 0x18, 0x60, 0x83, 0x03, 0xC3, 0x0C, 0x00, 0xC6, 0x1E, 0x60, 0x84,
+  0x00, 0x70, 0x0F, 0xF0, 0x31, 0x98, 0x60, 0x83, 0x03, 0x03, 0x0C, 0x00, 0xC3, 0x1C, 0x31, 0x80,
+  0x00, 0x70, 0x07, 0xF0, 0x31, 0x98, 0x60, 0x83, 0x03, 0x03, 0x0C, 0x00, 0x83, 0x18, 0x31, 0x80,
+  0x00, 0x70, 0x03, 0xF0, 0x30, 0xD8, 0x60, 0x83, 0x03, 0x03, 0x0C, 0x01, 0xFF, 0x18, 0x30, 0xF0,
+  0x00, 0x70, 0x01, 0xF0, 0x30, 0x78, 0x60, 0x83, 0x03, 0x03, 0x0C, 0x01, 0xC0, 0x18, 0x30, 0x3C,
+  0x00, 0x70, 0x00, 0xF0, 0x30, 0x78, 0x60, 0x83, 0x03, 0x03, 0x0C, 0x00, 0x80, 0x18, 0x30, 0x04,
+  0x00, 0x70, 0x00, 0x30, 0x30, 0x38, 0x61, 0x83, 0x03, 0x03, 0x0C, 0x00, 0xC0, 0x18, 0x30, 0x04,
+  0x00, 0x70, 0x00, 0x10, 0x30, 0x18, 0x33, 0x83, 0x83, 0x03, 0x0F, 0xF8, 0xE3, 0x18, 0x31, 0x8C,
+  0x00, 0x70, 0x00, 0x00, 0x30, 0x18, 0x3E, 0x81, 0xE3, 0x03, 0x07, 0xF8, 0x7E, 0x18, 0x31, 0xFC,
+  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+};
+// Fungsi Menampilkan Logo Startup DIAPRO + Animasi Loading Bar
+void tampilkanLogoStartup() {
+  for (int progress = 0; progress <= 100; progress += 5) { 
+    display.clearDisplay();
+    display.drawBitmap(0, 2, DIAPRO_LOGO, 128, 42, SSD1306_WHITE);
+    
+    int barX = 14; int barY = 48; int barWidth = 80; int barHeight = 6;
+    display.drawRect(barX, barY, barWidth, barHeight, SSD1306_WHITE);
+    int currentBarFill = map(progress, 0, 100, 0, barWidth - 2);
+    display.fillRect(barX + 1, barY + 1, currentBarFill, barHeight - 2, SSD1306_WHITE);
+    
+    display.setTextSize(1);
+    display.setTextColor(SSD1306_WHITE);
+    display.setCursor(barX + barWidth + 8, barY - 1);
+    display.print(progress); display.print(F("%"));
+    display.display();
+    delay(100);
+  }
+  delay(700);
+}
+
+// Validasi Pulsa/Denyut Nadi (Anti-Benda Asing)
+bool apakahJariAsli() {
+  display.clearDisplay();
+  display.setTextSize(1);
+  display.setCursor(0, 15);
+  display.println(F("Checking Object..."));
+  display.setCursor(0, 30);
+  display.println(F("Authenticating pulse"));
+  display.display();
+
+  long maxIR = 0;
+  long minIR = 999999;
+  unsigned long checkStart = millis();
+
+  while (millis() - checkStart < 3000) {
+    long currentIR = particleSensor.getIR();
+    if (currentIR < 40000) return false;
+
+    if (currentIR > maxIR) maxIR = currentIR;
+    if (currentIR < minIR) minIR = currentIR;
+    delay(20); 
+  }
+
+  long deltaAC = maxIR - minIR;
+
+  if (deltaAC > 250) {
+    return true;  
+  } else {
+    return false; 
+  }
+}
+
+void setup() {
+  Serial.begin(115200);
+  analogReadResolution(12);
+  
+  // Setup Pin Buzzer
+  pinMode(BUZZER_PIN, OUTPUT);
+  digitalWrite(BUZZER_PIN, LOW);
+   pinMode(LED_PIN, OUTPUT);
+  digitalWrite(LED_PIN, HIGH);
+  
+  // Inisialisasi Nama Bluetooth Alat Anda saat dicari di HP
+  SerialBT.begin("Nutrilens-Device"); 
+  Serial.println(F("Bluetooth Siap Di-pairing dengan nama: Nutrilens-Device"));
+  
+  if(!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) { 
+    Serial.println(F("OLED tidak terdeteksi!"));
+    for(;;);
+  }
+  display.clearDisplay();
+  display.setTextColor(SSD1306_WHITE);
+  
+  tampilkanLogoStartup();
+  
+  if (!particleSensor.begin(Wire, I2C_SPEED_FAST)) {
+    Serial.println(F("MAX30102 tidak ditemukan!"));
+    display.clearDisplay();
+    display.setTextSize(1);
+    display.setCursor(0,20);
+    display.print("Sensor Error!");
+    display.display();
+    for(;;);
+  }
+
+  byte ledBrightness = 60; 
+  byte sampleAverage = 4;   
+  byte ledMode = 2;        
+  byte sampleRate = 100;   
+  int pulseWidth = 411;    
+  int adcRange = 4096;     
+  particleSensor.setup(ledBrightness, sampleAverage, ledMode, sampleRate, pulseWidth, adcRange);
+}
+
+void loop() {
+  display.clearDisplay();
+
+  // Tampilan Menu Utama Standby
+  display.setTextSize(1);
+  display.setCursor(0, 15);
+  display.println(F("====================="));
+  display.setCursor(10, 28);
+  display.println(F("Please Place Your"));
+  display.setCursor(30, 42);
+  display.println(F("Finger..."));
+  display.setCursor(0, 55);
+  display.println(F("====================="));
+  display.display();
+
+  long irValue = particleSensor.getIR();
+  
+  if (irValue > 50000) {
+    if (apakahJariAsli()) {
+      ambilDataKadarGula();
+    } else {
+      display.clearDisplay();
+      display.setTextSize(1);
+      display.setCursor(16, 15);
+      display.println(F("WARNING: ERROR!"));
+      display.setCursor(10, 35);
+      display.println(F("Foreign Object or"));
+      display.setCursor(10, 48);
+      display.println(F("No Pulse Detected!"));
+      display.display();
+      
+      // Kirim Log Error juga ke Bluetooth Smartphone
+      SerialBT.println("ERROR: Objek tidak valid / Pulsa tidak terdeteksi.");
+      
+      delay(4000); 
+    }
+  }
+  
+  delay(500); 
+}
+
+void updateLED(bool measuring)
+{
+    if(measuring)
+    {
+        // Blink setiap 200 ms
+        if(millis() - lastBlink > 200)
+        {
+            lastBlink = millis();
+
+            ledState = !ledState;
+
+            digitalWrite(LED_PIN, ledState);
+        }
+    }
+    else
+    {
+        // Menyala terus
+        digitalWrite(LED_PIN, HIGH);
+    }
+}
+
+void ambilDataKadarGula() {
+  unsigned long hitungDetik = 0;
+  startTime = millis();
+  
+  double totalRed = 0;
+  double totalIR = 0;
+  long sampleCount = 0;
+
+  while ((millis() - startTime) < (SAMPLING_TIME_SEC * 1000)) {
+    hitungDetik = (millis() - startTime) / 1000;
+    
+    long redReading = particleSensor.getRed();
+    long irReading = particleSensor.getIR();
+    
+    if (irReading > 50000) {
+      totalRed += redReading;
+      totalIR += irReading;
+      sampleCount++;
+      measuring = true;
+
+    }
+    updateLED(measuring);
+
+    display.clearDisplay();
+    display.setTextSize(1);
+    display.setCursor(0, 12);
+    display.println(F("Measuring..."));
+
+   
+    
+    display.drawRect(0, 25, 128, 12, SSD1306_WHITE);
+    int progressWidth = map(hitungDetik, 0, SAMPLING_TIME_SEC, 0, 126);
+    display.fillRect(1, 26, progressWidth, 10, SSD1306_WHITE);
+    
+    display.setCursor(0, 43);
+    display.print(F("Time: ")); display.print(hitungDetik); display.print(F(" / 10s"));
+    display.setCursor(0, 54);
+    display.print(F("Data Count: ")); display.print(sampleCount);
+    display.display();
+    
+    delay(40); 
+  }
+
+  if (sampleCount > 100) {
+    double rataRataRed = totalRed / sampleCount;
+    double rataRataIR = totalIR / sampleCount;
+    double R = rataRataRed / rataRataIR;
+    
+    float prediksiGulaDarah = (75.4 * R) + 32.1;
+    tampilkanHasil(prediksiGulaDarah);
+  } else {
+    display.clearDisplay();
+    display.setCursor(0, 25);
+    display.setTextSize(1);
+    display.println(F("Measurement Failed."));
+    display.display();
+    SerialBT.println("ERROR: Pengukuran Gagal, Jari tidak stabil.");
+    delay(3000);
+  }
+}
+
+void tampilkanHasil(float gds) {
+  display.clearDisplay();
+  
+  display.setTextSize(1);
+  display.setCursor(0, 12);
+  display.println(F("Blood Glucose Result:"));
+  
+  display.setTextSize(2);
+  display.setCursor(10, 26);
+  display.print(gds, 1); 
+  display.setTextSize(1);
+  display.print(F(" mg/dL"));
+
+  display.setTextSize(1);
+  display.setCursor(0, 50);
+  display.print(F("Status: "));
+  
+  String statusMedis = "";
+
+  if (gds < 140.0) {
+    statusMedis = "NORMAL";
+    display.println(statusMedis);
+    display.display();
+    
+    digitalWrite(BUZZER_PIN, HIGH); delay(300); digitalWrite(BUZZER_PIN, LOW);
+  } else if (gds >= 140.0 && gds <= 199.0) {
+    statusMedis = "PRE-DIABETES";
+    display.println(statusMedis);
+    display.display();
+    
+    for (int i = 0; i < 3; i++) {
+      digitalWrite(BUZZER_PIN, HIGH); delay(200); digitalWrite(BUZZER_PIN, LOW); delay(200);
+    }
+  } else {
+    statusMedis = "DIABETES";
+    display.println(statusMedis);
+    display.display();
+    
+    for (int i = 0; i < 10; i++) {
+      digitalWrite(BUZZER_PIN, HIGH); delay(150); digitalWrite(BUZZER_PIN, LOW); delay(150);
+    }
+  }
+  
+  // =========================================================================
+  // PERBAIKAN BLUETOOTH: PAKSA KIRIM TANPA PENGECEKAN KONDISI BUFFER
+  // =========================================================================
+  // SerialBT.println("--- DATA BARU DIAPRO ---");
+  // SerialBT.print("Gula Darah: ");
+  //SerialBT.println(gds, 1);
+  // SerialBT.println(" mg/dL");
+  // SerialBT.print("Status    : ");
+  // SerialBT.println(statusMedis);
+  // SerialBT.println("------------------------\n");
+
+  // =========================================================================
+// KIRIM DATA DALAM FORMAT JSON
+// =========================================================================
+
+StaticJsonDocument<128> doc;
+
+doc["glucose"] = round(gds * 10.0) / 10.0;
+doc["status"] = statusMedis;
+
+String jsonString;
+
+serializeJson(doc, jsonString);
+
+SerialBT.println(jsonString);
+  
+  // Kirim juga ke Serial Monitor Arduino IDE untuk memudahkan debugging via kabel
+  Serial.println(F("Data berhasil dikirim melalui Bluetooth."));
+  
+  delay(8000); 
+}
