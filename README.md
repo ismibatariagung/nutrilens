@@ -46,7 +46,7 @@ NutriLens menjawab dua celah tersebut dalam satu aplikasi: memindai **kemasan** 
 
 | Scan non-kemasan | Hasil non-kemasan | Medical device | Riwayat pengukuran |
 |---|---|---|---|
-| <img src="docs/screenshots/10-scan-non-kemasan.jpg" width="200"> | <img src="docs/screenshots/11-hasil-non-kemasan.jpg" width="200"> | <img src="docs/screenshots/14-device-terhubung.jpg" width="200"> | <img src="docs/screenshots/13-device-riwayat.jpg" width="200"> |
+| <img src="docs/screenshots/10-scan-non-kemasan.jpg" width="200"> | <img src="docs/screenshots/11-hasil-non-kemasan.jpg" width="200"> | <img src="docs/screenshots/14-device-terhubung.png" width="200"> | <img src="docs/screenshots/13-device-riwayat.jpg" width="200"> |
 
 | Home + asisten | NutriLens Assistant | Notifikasi pengingat makan |
 |---|---|---|
