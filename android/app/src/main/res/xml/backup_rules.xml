@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- backup_rules.xml - dipakai HP di bawah Android 12 (di atasnya pakai
+     data_extraction_rules.xml). Pengecualian yang SAMA - lihat catatan di
+     data_extraction_rules.xml. -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="nutrilens_prefs.xml" />
+</full-backup-content>

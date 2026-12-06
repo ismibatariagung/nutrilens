@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/white"
+    android:clipChildren="false">
+
+    <!-- Header hijau: back + judul + status koneksi -->
+    <LinearLayout
+        android:id="@+id/headerContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@color/hijau_muda"
+        android:elevation="8dp"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Sensor Kesehatan"
+            android:textColor="@color/white"
+            android:textSize="20sp"
+            android:textStyle="bold"/>
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <!-- Info banner -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:background="@drawable/bg_panel_green"
+                android:padding="14dp"
+                android:layout_marginBottom="20dp">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/ic_info"
+                    android:contentDescription="Info" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="10dp"
+                    android:text="Sensor ini mengukur kondisi kesehatanmu, gula darah, tekanan darah, dan kolesterol untuk menghitung batas GGL harian yang lebih akurat"
+                    android:textSize="13sp"
+                    android:textColor="@color/teks_gelap" />
+            </LinearLayout>
+
+            <!-- Kondisi Tubuh Terukur -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="10dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="KONDISI TUBUH TERUKUR"
+                    android:textStyle="bold"
+                    android:textSize="14sp"
+                    android:textColor="@color/teks_gelap" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/llKondisiTubuh"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_input_box"
+                android:padding="4dp"
+                android:layout_marginBottom="20dp" />
+
+            <!-- Batas GGL Personal -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="10dp">
+
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="BATAS GGL PERSONAL DIPERBARUI"
+                    android:textStyle="bold"
+                    android:textSize="14sp"
+                    android:textColor="@color/teks_gelap" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_panel_green1"
+                android:padding="16dp"
+                android:layout_marginBottom="20dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="12dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Gula"
+                            android:textColor="#CFEAD1"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:id="@+id/tvLimitGula"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="50g"
+                            android:textStyle="bold"
+                            android:textSize="18sp"
+                            android:textColor="@color/white" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Garam"
+                            android:textColor="#CFEAD1"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:id="@+id/tvLimitGaram"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="5g"
+                            android:textStyle="bold"
+                            android:textSize="18sp"
+                            android:textColor="@color/white" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Lemak"
+                            android:textColor="#CFEAD1"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:id="@+id/tvLimitLemak"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="67g"
+                            android:textStyle="bold"
+                            android:textSize="18sp"
+                            android:textColor="@color/white" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvBatasNote"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="#2E7D4E"
+                    android:padding="10dp"
+                    android:textColor="#E8F5E9"
+                    android:textSize="12sp"
+                    android:visibility="gone" />
+
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnUkur"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="UKUR KESEHATAN SEKARANG"
+                android:textAllCaps="false"
+                app:icon="@drawable/ic_scan_frame"
+                app:iconTint="@color/white"
+                app:iconGravity="textStart"
+                app:cornerRadius="26dp"
+                app:backgroundTint="@color/hijau_tua"
+                android:textColor="@color/white"
+                android:layout_marginBottom="24dp" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="10dp">
+
+                <TextView
+                    android:id="@+id/tvPembacaanTerakhirTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="PEMBACAAN TERAKHIR"
+                    android:textStyle="bold"
+                    android:textSize="14sp"
+                    android:textColor="@color/teks_gelap" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/llReadings"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/tvEmptyReadings"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Belum ada riwayat pengukuran"
+                android:textColor="@color/abu_teks"
+                android:textSize="14sp"
+                android:gravity="center"
+                android:padding="30dp"
+                android:visibility="gone" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="16dp" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- Konten tab aktif (Home/History/Device/Profile/Chat) di-swap di sini
+             lewat FragmentTransaction show/hide - BUKAN startActivity lagi. -->
+        <FrameLayout
+            android:id="@+id/fragmentContainer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- Alur Scan (ScanMode -> Camera -> Confirm -> Result) ditumpuk DI
+             ATAS fragmentContainer lewat container TERPISAH ini (bukan
+             startActivity/Intent baru lagi) - lihat MainActivity.kt
+             (startScanFlow/pushScanScreen). GONE secara default, baru
+             VISIBLE begitu alur Scan dimulai. Background putih supaya tab
+             di baliknya (yang di-hide, bukan dihapus) tidak kelihatan
+             transparan menembus.
+
+             Nav bar TETAP kelihatan di bawah container ini (satu alur/tab
+             yang sama, bukan layar terpisah) - KECUALI saat ScanCameraFragment
+             yang aktif, yang secara eksplisit menyembunyikan bottomNavRoot
+             sendiri lewat MainActivity.setBottomNavVisible(false) supaya area
+             pratinjau kamera dapat ruang penuh tanpa nav ikut kepotong/nempel.
+
+             clickable+focusable="true" - WAJIB, BUKAN sekadar formalitas:
+             tanpa ini, ketuk di area KOSONG layar Scan (bukan tombol) bisa
+             "tembus" ke fragment tab yang lagi disembunyikan di baliknya
+             (fragmentContainer, mis. History) - karena FrameLayout polos
+             TIDAK otomatis menelan sentuhan, jadi ViewGroup induk mencoba
+             child DI BAWAHNYA berikutnya begitu View ini bilang "bukan
+             urusan saya". Ini persis penyebab bug: ketuk sembarang di layar
+             Kamera memicu klik item History di baliknya (Detail Riwayat
+             scan lain muncul), dan begitu ditutup, balik lagi ke Kamera
+             (karena scanContainer masih VISIBLE di atasnya). -->
+        <FrameLayout
+            android:id="@+id/scanContainer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            android:background="@color/white"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <!-- TAMBAHAN - tombol chat mengambang (fitur Chatbot Interaktif).
+             SENGAJA bukan bagian dari partial_bottom_nav.xml (supaya nav
+             4-ikon + tombol Scan yang sudah ada tidak perlu dirombak) -
+             ditaruh mengambang pojok kanan bawah, DI ATAS fragmentContainer
+             tapi tidak menghalangi scanContainer (masih di dalam FrameLayout
+             bertumpuk yang sama, urutan deklarasi menentukan z-order, jadi
+             otomatis tertutup scanContainer saat alur Scan aktif - tidak
+             perlu diatur visibility manual untuk kasus itu). -->
+
+        <!-- TAMBAHAN - balon percakapan mascot: kalimat pendek proaktif dari
+             asisten (isinya dari endpoint yang SAMA dipakai sapaan di
+             halaman chat, api/chat/greeting.php - lihat
+             MainActivity.fetchMascotBubble()), muncul di atas kepala
+             maskot supaya terasa "selalu bertanya" walau belum masuk
+             halaman Chat. GONE default, cuma tampil sesaat lalu hilang
+             sendiri (lihat showMascotBubble()) - dan ikut disembunyikan
+             kapan pun fabChat disembunyikan (lihat refreshFabChatVisibility()). -->
+        <TextView
+            android:id="@+id/tvMascotBubble"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_marginEnd="6dp"
+            android:layout_marginBottom="152dp"
+            android:maxWidth="170dp"
+            android:background="@drawable/bg_mascot_bubble"
+            android:padding="10dp"
+            android:text=""
+            android:textColor="@color/teks_gelap"
+            android:textSize="12sp"
+            android:elevation="4dp"
+            android:visibility="gone"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <!-- TAMBAHAN - maskot asisten AI (asisten.png) menggantikan tombol
+             bundar polos sebelumnya, "mengintip" dari sisi kanan layar.
+             SENGAJA tetap pakai id fabChat yang SAMA (cuma jenis View-nya
+             yang berubah, dari FloatingActionButton jadi ImageView biasa)
+             supaya MainActivity.kt TIDAK PERLU diubah sama sekali - semua
+             logika show/hide (updateChromeForChat/refreshFabChatVisibility)
+             & listener klik (buka tab Chat) di sana memperlakukan fabChat
+             sebagai View generik, jadi otomatis tetap berfungsi persis
+             sama ke gambar baru ini. -->
+        <ImageView
+            android:id="@+id/fabChat"
+            android:layout_width="92dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_marginEnd="2dp"
+            android:layout_marginBottom="24dp"
+            android:adjustViewBounds="true"
+            android:scaleType="fitEnd"
+            android:src="@drawable/asisten"
+            android:contentDescription="Chat Asisten"
+            android:clickable="true"
+            android:focusable="true"
+            android:elevation="4dp" />
+
+    </FrameLayout>
+
+    <include
+        android:id="@+id/bottomNavRoot"
+        layout="@layout/partial_bottom_nav" />
+
+</LinearLayout>
